@@ -5,7 +5,6 @@ import com.example.rabbitmq.Dto.TarefaDtoResponse;
 import com.example.rabbitmq.Interface.TarefaServiceInterface;
 import com.example.rabbitmq.Metrics.TarefaMetricas;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +22,7 @@ public class TarefaController {
     public ResponseEntity<List<TarefaDtoResponse>> listaTarefas() {
         tarefaMetricas.todaTarefas().increment();
 
-        var listaTarefas = tarefaServiceInterface.listaTarefas();
+        var listaTarefas = tarefaServiceInterface.listaTarefasComCache();
         return ResponseEntity.ok(listaTarefas);
     }
 

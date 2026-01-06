@@ -9,6 +9,7 @@ import com.example.rabbitmq.Repository.TarefaInterfaceRepository;
 import io.micrometer.core.annotation.Timed;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,8 +37,21 @@ public class TarefaService implements TarefaServiceInterface {
         return mapperTarefa.paraTarefaDtoResponse(tarefa);
     }
 
+    @Cacheable("tarefas")
     @Override
-    public List<TarefaDtoResponse> listaTarefas() {
+    public List<TarefaDtoResponse> listaTarefasComCache() {
+        System.out.println("Buscando do banco!");
+        return tarefaInterfaceRepository
+                .findAll()
+                .stream()
+                .map(
+                        tarefaEntity -> mapperTarefa.paraTarefaDtoResponse(tarefaEntity)
+                )
+                .toList();
+    }
+
+    @Override
+    public List<TarefaDtoResponse> listaTarefasSemCache() {
         return tarefaInterfaceRepository
                 .findAll()
                 .stream()

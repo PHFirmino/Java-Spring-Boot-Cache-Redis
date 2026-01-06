@@ -10,6 +10,7 @@ import java.util.List;
 public interface TarefaServiceInterface {
     TarefaDtoResponse criarTarefa(TarefaDtoRequest tarefaDtoRequest);
     TarefaDtoResponse buscarUmaTarefa(Long id);
-    List<TarefaDtoResponse> listaTarefas();
+    List<TarefaDtoResponse> listaTarefasComCache();
+    List<TarefaDtoResponse> listaTarefasSemCache();
     void processaTarefa(TarefaDtoRequest tarefaDtoRequest);
 }
